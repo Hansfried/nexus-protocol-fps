@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS PROTOCOL</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <canvas id="gameCanvas"></canvas>
+
+  <!-- Red flash when player is hit -->
+  <div id="hit-flash"></div>
+
+  <!-- ========== HUD (shown during gameplay) ========== -->
+  <div id="hud" class="hidden">
+
+    <!-- Crosshair -->
+    <div id="crosshair">
+      <div class="ch-h"></div>
+      <div class="ch-v"></div>
+    </div>
+
+    <!-- Health (bottom-left) -->
+    <div id="health-wrap">
+      <div id="health-label">SHIELD</div>
+      <div id="health-bar-bg">
+        <div id="health-bar"></div>
+      </div>
+      <div id="health-value">100</div>
+    </div>
+
+    <!-- Ammo (bottom-right) -->
+    <div id="ammo-wrap">
+      <div id="ammo-display">30 / 90</div>
+      <div id="reload-text">RELOADING</div>
+    </div>
+
+    <!-- Objective (top-center) -->
+    <div id="objective">
+      TARGETS REMAINING: <span id="enemy-count">6</span>
+    </div>
+
+    <!-- Pause hint (shows when pointer lock is lost mid-game) -->
+    <div id="pause-text" class="hidden">CLICK TO RESUME</div>
+
+  </div>
+
+  <!-- ========== Start screen ========== -->
+  <div id="start-screen">
+    <div class="screen-inner">
+      <div class="game-logo">NEXUS PROTOCOL</div>
+      <p class="subtitle">Eliminate all hostile drones to secure the zone.</p>
+      <div class="controls-table">
+        <span>WASD</span><span>Move</span>
+        <span>SHIFT</span><span>Sprint</span>
+        <span>SPACE</span><span>Jump</span>
+        <span>LMB</span><span>Fire (hold)</span>
+        <span>R</span><span>Reload</span>
+        <span>ESC</span><span>Pause</span>
+      </div>
+      <button id="start-btn">INITIATE PROTOCOL</button>
+    </div>
+  </div>
+
+  <!-- ========== Game Over screen ========== -->
+  <div id="game-over-screen" class="overlay hidden">
+    <div class="screen-inner">
+      <div class="game-logo" style="color:#ff3333;text-shadow:0 0 30px #f00,0 0 60px #f00">
+        OPERATIVE K.I.A.
+      </div>
+      <p class="subtitle">The drone swarm has neutralized the operative.</p>
+      <button onclick="location.reload()">RETRY MISSION</button>
+    </div>
+  </div>
+
+  <!-- ========== Victory screen ========== -->
+  <div id="victory-screen" class="overlay hidden">
+    <div class="screen-inner">
+      <div class="game-logo" style="color:#00ff88;text-shadow:0 0 30px #0f8,0 0 60px #0f8">
+        MISSION COMPLETE
+      </div>
+      <p class="subtitle">All hostile drones neutralized. Zone secured.</p>
+      <button onclick="location.reload()">NEW MISSION</button>
+    </div>
+  </div>
+
+  <!-- Three.js from CDN (no installation needed) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+
+  <!-- Game scripts — loaded in dependency order -->
+  <script src="src/level.js"></script>
+  <script src="src/player.js"></script>
+  <script src="src/weapon.js"></script>
+  <script src="src/enemy.js"></script>
+  <script src="src/ui.js"></script>
+  <script src="src/main.js"></script>
+
+</body>
+</html>

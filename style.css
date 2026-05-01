@@ -1,0 +1,257 @@
+/* =============================================
+   NEXUS PROTOCOL — UI Styles
+   ============================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #000;
+  overflow: hidden;
+  font-family: 'Courier New', Courier, monospace;
+  color: #0ff;
+  user-select: none;
+}
+
+canvas {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* ---- Hit flash overlay ---- */
+#hit-flash {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 0, 0, 0);
+  pointer-events: none;
+  z-index: 50;
+  transition: background 0.06s linear;
+}
+#hit-flash.flash {
+  background: rgba(255, 0, 0, 0.28);
+}
+
+/* ---- HUD wrapper ---- */
+#hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+#hud.hidden { display: none; }
+
+/* ---- Crosshair ---- */
+#crosshair {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 22px;
+  height: 22px;
+}
+.ch-h {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: rgba(0, 255, 255, 0.85);
+  transform: translateY(-50%);
+  box-shadow: 0 0 4px #0ff;
+}
+.ch-v {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: 100%;
+  background: rgba(0, 255, 255, 0.85);
+  transform: translateX(-50%);
+  box-shadow: 0 0 4px #0ff;
+}
+
+/* ---- Health (bottom-left) ---- */
+#health-wrap {
+  position: absolute;
+  bottom: 28px;
+  left: 28px;
+}
+#health-label {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: rgba(0, 255, 255, 0.55);
+  margin-bottom: 5px;
+}
+#health-bar-bg {
+  width: 180px;
+  height: 10px;
+  background: rgba(0, 255, 255, 0.1);
+  border: 1px solid rgba(0, 255, 255, 0.35);
+  border-radius: 2px;
+  overflow: hidden;
+}
+#health-bar {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(to right, #00ee66, #00ffcc);
+  border-radius: 2px;
+  transition: width 0.1s ease-out, background-color 0.3s;
+}
+#health-bar.danger {
+  background: linear-gradient(to right, #dd0000, #ff4400);
+  animation: pulse-danger 0.7s infinite alternate;
+}
+@keyframes pulse-danger {
+  from { opacity: 1; }
+  to   { opacity: 0.6; }
+}
+#health-value {
+  font-size: 11px;
+  color: rgba(0, 255, 255, 0.5);
+  margin-top: 4px;
+  letter-spacing: 1px;
+}
+
+/* ---- Ammo (bottom-right) ---- */
+#ammo-wrap {
+  position: absolute;
+  bottom: 28px;
+  right: 28px;
+  text-align: right;
+}
+#ammo-display {
+  font-size: 30px;
+  letter-spacing: 3px;
+  color: #0ff;
+  text-shadow: 0 0 12px rgba(0, 255, 255, 0.6);
+}
+#reload-text {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: #ffcc00;
+  text-shadow: 0 0 8px #fc0;
+  display: none;
+  animation: blink 0.45s infinite alternate;
+  margin-top: 4px;
+}
+#reload-text.visible { display: block; }
+
+@keyframes blink {
+  from { opacity: 1; }
+  to   { opacity: 0.1; }
+}
+
+/* ---- Objective (top-center) ---- */
+#objective {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: rgba(0, 255, 255, 0.55);
+  white-space: nowrap;
+}
+
+/* ---- Pause hint (center) ---- */
+#pause-text {
+  position: absolute;
+  top: 55%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 14px;
+  letter-spacing: 5px;
+  color: rgba(0, 255, 255, 0.6);
+  animation: blink 0.9s infinite alternate;
+}
+#pause-text.hidden { display: none; }
+
+/* =============================================
+   Shared screen styles
+   ============================================= */
+
+/* Base for game-over / victory overlays */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 18, 0.88);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+.overlay.hidden { display: none; }
+
+/* Start screen */
+#start-screen {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at center, #050515 0%, #000008 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+}
+
+/* Inner container used by all screens */
+.screen-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Big title text */
+.game-logo {
+  font-size: clamp(36px, 7vw, 72px);
+  letter-spacing: 10px;
+  color: #0ff;
+  text-shadow: 0 0 40px #0ff, 0 0 80px rgba(0, 255, 255, 0.4);
+  text-align: center;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: rgba(0, 255, 255, 0.5);
+  letter-spacing: 1px;
+  text-align: center;
+  max-width: 420px;
+}
+
+/* Controls table on start screen */
+.controls-table {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 30px;
+  font-size: 12px;
+  color: rgba(0, 255, 255, 0.4);
+  letter-spacing: 1px;
+}
+.controls-table span:nth-child(odd) {
+  color: rgba(0, 255, 255, 0.7);
+  text-align: right;
+}
+
+/* Buttons */
+button {
+  padding: 14px 46px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 15px;
+  letter-spacing: 5px;
+  background: transparent;
+  color: #0ff;
+  border: 2px solid rgba(0, 255, 255, 0.6);
+  cursor: pointer;
+  transition: all 0.2s;
+  text-transform: uppercase;
+}
+button:hover {
+  background: rgba(0, 255, 255, 0.1);
+  border-color: #0ff;
+  text-shadow: 0 0 10px #0ff;
+  box-shadow: 0 0 24px rgba(0, 255, 255, 0.35);
+}
